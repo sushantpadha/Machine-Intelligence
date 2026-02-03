@@ -1,0 +1,59 @@
+% !TeX document-id = {8215df43-8c68-4d21-a6a2-5a4d3ed6b95e}
+% !TeX TXS-program:pdflatex = pdflatex -synctex=1 -interaction=nonstopmode -shell-escape %.tex
+\documentclass{scrbook}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{bm}
+\usepackage{minted}
+
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=magenta!70!black,  % dark pink
+	citecolor=magenta!70!black,
+	urlcolor=magenta!70!black
+}
+
+\newtcolorbox[auto counter, number within=section]{pop}{
+	breakable,
+	boxrule=0.8pt,
+	colback=blue!5!white,
+	colframe=blue!25!white,
+	leftrule=2pt,
+	fonttitle=\bfseries,
+	coltitle=black,
+	title={Point to Ponder},% \thetcbcounter},
+	enhanced,
+}
+
+%\renewcommand*{\chapterformat}{
+%	\chapapp~\thechapter:\enskip
+%}
+
+\theoremstyle{definition}\newtheorem{thm}{Theorem}[section]
+\theoremstyle{definition}\newtheorem{lem}[thm]{Lemma}
+
+\author{Bhavya Tiwari}
+\title{Introduction to Machine Learning}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\chapter{Optimization}
+
+%\begin{minted}{python}
+%	import numpy as np
+%\end{minted}
+
+\section*{What do we need to optimize?}
+
+\input{LogisticRegression.tex}
+
+\end{document}

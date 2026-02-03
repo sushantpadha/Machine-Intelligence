@@ -1,0 +1,24 @@
+% !TeX root = Introduction_to_AI_ML.tex
+\chapter{Logistic Regression}
+
+In the last chapter, we studied a regression problem -- the
+objective was to estimate a real-valued, a.k.a. continuous, target
+variable $y$ from some features that we constructed using ``raw data''
+$\bm{X}$. Note that this process has two logically distinct phases:
+\emph{feature construction} and \emph{least squares fitting}.
+
+\begin{pop}
+	How do we train a machine to output values in a discrete set $\{0, 1, \dots, K\}$?
+\end{pop}
+Classification problems are fundamentally different from regression problems because
+they require making ``harder'' decisions. The method of changing weights slightly is fairly
+intuitive when your predictions are a continuous function of the weights. But if your output
+suddenly changes if you change the weights then it is not so obvious what is the
+``belief switching'' criterion.
+
+We subconsciously deal with classification problems --
+is it worth eating here, do you take a nap right now, should you buy product A or B,
+and so on. There are several different approaches to classification, but they have one thing
+in common -- \emph{make the problem continuous again}.
+
+\section{Decision Boundary}
