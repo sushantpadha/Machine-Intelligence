@@ -1,0 +1,9 @@
+*.pdf
+*.aux
+*.listing
+*.gz
+*.toc
+*.out
+*.log
+_minted*
+
