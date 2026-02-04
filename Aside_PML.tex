@@ -1,9 +1,9 @@
-% !TeX root = Aside_PML.tex
-\chapter{Aside -- PML}
+% !TeX root = Introduction_to_AI_ML.tex
+\chapter{Why Probabilistic ML?}
 
 A summary$^2$ why the probabilistic view of ML, from the excellent blog post \href{https://gregorygundersen.com/blog/2018/06/13/probabilistic-ml/}{here}.
 
-\subsection{Two Views to ML}
+\section{Two Views to ML}
 \begin{enumerate}
     \item \textbf{Traditional ML} is just glorified function fitting. It involves picking a hypothesis class $\mathcal{F}$, choosing an error ($\mathcal{L}$) function, writing a minimization objective $J$, and optimizing it, in the hope that minimizing this proxy loss leads to a parametrization that minimizes, what we really care about, the \textit{true generalization error}.
 
@@ -14,7 +14,7 @@ A summary$^2$ why the probabilistic view of ML, from the excellent blog post \hr
     In a more pedantic sense, this is an \textit{unsupervised ML task} – learning the data's true underlying distribution.
 \end{enumerate}
 
-\subsection{Example -- Clustering}
+\section{Example -- Clustering}
 
 \begin{figure}[h]
     \centering
@@ -85,7 +85,7 @@ We construct the Gaussian Mixture Model (GMM) by explicitly modeling the data-ge
 Unlike K-means, which assigns each point to a single cluster deterministically, the GMM provides a probabilistic clustering via $p(z \mid x)$ and a full density model $p(x)$.  
 This allows principled reasoning about uncertainty and enables sampling of new data by first sampling $z \sim \text{Categorical}(\pi)$ and then sampling $x \sim \mathcal{N}(\mu_z, \Sigma_z)$.
 
-\subsection{Why is GMM superior?}
+\section{Why is GMM superior?}
 
 \paragraph{1. Models uncertainty in clustering}
 \textit{Note, this is different from uncertainty in the learned parameters themselves, which is discussed in the remark \ref{rem:bayesian}}

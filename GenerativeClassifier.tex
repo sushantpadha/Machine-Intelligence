@@ -1,0 +1,68 @@
+%!TeX root = Introduction_to_AI_ML.tex
+\chapter{Generative Classifiers}
+
+\section{Introduction}
+We try to take a ``case by case'' approach and try to model the features of each
+class separately\footnote{Yes! This is the \hl{inverse problem}.}. Generally we can make simplifying assumptions about the form of the features $\bm{x}$ given
+the class $y$, e.g., $p(\bm{x}\,|\,y)$ is Multivariate Gaussian, but that may mismatch with the underlying data distribution.
+We may use more powerful estimators like Kernel density but then they make inference
+expensive. In the case of speech recognition, word distribution is already available so,
+these methods become very powerful; in practice, Hidden Markov Models (HMMs) are used.
+
+\section{Na\"ive Bayes Classifier}
+
+It is a computationally cheap model based on Bayes rule (like all Generative methods). We assume that each attribute $x_j$ is \hl{conditionally independent} of each other
+given the class label. Note that this does \emph{not} imply that $p(\bm{x}) = \prod_i p(\bm{x}_i)$.
+
+\[
+p(\bm{x} = (x_1, \dots, x_d) \mid y) = \prod_{i = 1}^d p(\bm{x}_i = x_i \mid y).
+\]
+
+It is more reasonable to assume $x_1 \ci x_2 \mid y$ than $x_1 \ci x_2$ unconditionally.
+We use the maximum likelihood principle to estimate the parameters, which are the probabilities
+of occurrence of the respective classes as well as $p(\bm{x}\,|\,y)$. Notice that the method
+can handle both categorical and numerical data but then the probabilities have to be
+calculated correspondingly.
+
+\subsection{Zeroth problem}
+Having zero probabilities are a problem in the Na\"ive Bayes, which are more likely due to
+randomness in the data (recall that MLE estimates are prone to overfitting) rather than a feature of the underlying distribution. In practice,
+smooth estimates are used like \emph{Lidstone} and \emph{Laplace} smoothing.
+
+\subsection{Spam vs Ham}
+First make a vocabulary $\mathcal{V}$ of words, and say $|\mathcal{V}| = d$. Then the features
+are $(x_1, \dots, x_d)$ where $x_i$ indicates if $\mathcal{V}[i]$ is present in the message. We took $x_i$
+to be binary rather than integral (and denoting the frequencies) because any probability distribution of a boolean
+variable is Bernoulli, so it is simpler for the model.
+
+\section{Gaussian Discriminative Analysis}
+
+In GDA models, we assume that $p(\bm{x}\,|\,y) \sim \mathcal{N}(x_j; \mu_y, \Sigma_y)$
+where $x, \mu_y \in \mathbb{R}^d$ and $\Sigma_y \in \mathbb{R}^{d\times d}$.
+There are two kinds of approaches:
+\begin{enumerate}
+	\item Each class has own covariance parameters $\to$ Quadratic
+	Discriminant Analysis. \vspace{-0.7em}
+	\item Force classes to share covariance matrix $\to$ Linear Discriminant Analysis.
+\end{enumerate}
+
+The decision boundaries are \emph{linear} in LDA but not in QDA.
+
+\subsection{Case of two classes}
+
+Assume $k=2$ classes exist. Let us start by analyzing the decision boundary, i.e., characterize
+all $\bm{x}$ satisfying $p(y = 1 \mid \bm{x}) = p(y = 2 \mid \bm{x})$. On taking logarithms and
+simplifying using MVG PDF, we get
+\[
+\bm{x}^\top (\Sigma_1^{-1} - \Sigma_2^{-1}) \bm{x} -
+2\bm{x}^\top(\Sigma_1^{-1}\mu_1 - \Sigma_2^{-1}\mu_2) = \text{const}.
+\]
+\noindent
+Therefore, the decision surface is quadratic.
+We recover LDA in the case $\Sigma_1 = \Sigma_2$.
+
+\subsection{Continuous Na\"ive Bayes}
+
+Assume $p(\bm{x}_j\mid y) \sim \mc{N}(x_j; \mu_{jy}, \sigma_{jy}^2)$ where $x_j\in \mb{R}$.
+The decision surface is quadratic. Note that we have assumed that the columns are independent
+of each other so the contours will be axis-aligned ellipsoids, rather than being in general position.
