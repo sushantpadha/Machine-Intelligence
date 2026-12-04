@@ -4,7 +4,7 @@ Notes on machine learning, written math-first: what a model assumes, why it work
 
 The notes began as a write-up of IIT Bombay's core AI/ML theory and lab courses, and grew from there through Gregory Gundersen's blog and the standard textbooks. They cover classic ML, probabilistic ML, probability, optimization and deep learning.
 
-The original notes were written jointly, with equal credit, by **Bhavya Tiwari** ([@hellomath010118](https://github.com/hellomath010118)) and **Sushant Padha**.
+The original notes were written jointly, with equal credit, by [@hellomath010118](https://github.com/hellomath010118) and me.
 
 ## Contents
 
