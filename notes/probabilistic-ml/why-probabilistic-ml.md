@@ -18,7 +18,7 @@ A summary$^2$ why the probabilistic view of ML, from the excellent blog post [he
 
 ## Example – Clustering
 
-![](../../img/gmm_data_generation_process.png)
+![](../../latex/img/gmm_data_generation_process.png)
 
 Generative process for a Gaussian Mixture Model (GMM): a latent cluster variable is first sampled, followed by sampling a data point from the corresponding Gaussian distribution.
 

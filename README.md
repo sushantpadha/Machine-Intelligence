@@ -16,7 +16,7 @@ The original notes were written jointly, with equal credit, by [@hellomath010118
 | [`notes/optimization/`](notes/optimization) | Optimization for ML |
 | [`notes/deep-learning/`](notes/deep-learning) | Why deep learning, physics-informed neural networks |
 
-New notes are written in Markdown. The original LaTeX chapters stay at the top level, with Markdown copies in `notes/`. `Introduction_to_AI_ML.tex` builds them into one PDF (it uses `minted`, so run `pdflatex -shell-escape`).
+New notes are written in Markdown. The original LaTeX chapters are in [`latex/`](latex), with Markdown copies in `notes/`. `latex/Introduction_to_AI_ML.tex` builds them into one PDF (it uses `minted`, so run `pdflatex -shell-escape` from inside `latex/`).
 
 ## References
 
@@ -34,4 +34,8 @@ New notes are written in Markdown. The original LaTeX chapters stay at the top l
 
 **Blogs**
 - [Gregory Gundersen](https://gregorygundersen.com/blog/)
-- [Francis Bach](https://francisbach.com/), [inFERENCe](https://www.inference.vc/) (Ferenc Huszár), [Michael Betancourt](https://betanalpha.github.io/writing/), [arg min](https://www.argmin.net/) (Ben Recht), [Math ∩ Programming](https://www.jeremykun.com/) (Jeremy Kun)
+- [Francis Bach](https://francisbach.com/)
+- [inFERENCe](https://www.inference.vc/) (Ferenc Huszár)
+- [Michael Betancourt](https://betanalpha.github.io/writing/)
+- [arg min](https://www.argmin.net/) (Ben Recht)
+- [Math ∩ Programming](https://www.jeremykun.com/) (Jeremy Kun)
