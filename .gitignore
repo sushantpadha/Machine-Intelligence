@@ -7,3 +7,4 @@
 *.log
 _minted*
 
+.agents/memory/local/
